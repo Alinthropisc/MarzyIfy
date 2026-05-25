@@ -1,0 +1,87 @@
+[project]
+name = "marzyify"
+version = "0.1.0"
+description = "Powerful Laravel/Django-style async batteries for FastAPI, Litestar and Aiogram — one DI core, facades, multi-DB SQLAlchemy."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlalchemy[asyncio]>=2.0.30",
+    "alembic>=1.13",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "loguru>=0.7",
+    "dishka>=1.4",
+    "typer>=0.12",
+]
+
+[project.scripts]
+marzyify = "marzyify.cli.main:app"
+marzy = "marzyify.cli.main:app"
+
+[project.optional-dependencies]
+fastapi = ["fastapi>=0.111"]
+litestar = ["litestar>=2.9"]
+aiogram = ["aiogram>=3.7"]
+casbin = ["casbin>=1.36", "casbin-async-sqlalchemy-adapter>=1.4"]
+factories = ["faker>=25.0"]
+postgres = ["asyncpg>=0.29"]
+mysql = ["aiomysql>=0.2"]
+mssql = ["aioodbc>=0.5"]
+sqlite = ["aiosqlite>=0.20"]
+speedups = [
+    "uvloop>=0.19; sys_platform != 'win32'",
+    "winloop>=0.1; sys_platform == 'win32'",
+]
+all = [
+    "fastapi>=0.111",
+    "litestar>=2.9",
+    "aiogram>=3.7",
+    "asyncpg>=0.29",
+    "aiomysql>=0.2",
+    "aioodbc>=0.5",
+    "aiosqlite>=0.20",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.5",
+    "ty>=0.0.1a1",
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "aiosqlite>=0.20",
+    "casbin>=1.36",
+    "casbin-async-sqlalchemy-adapter>=1.4",
+    "faker>=25.0",
+    "fastapi>=0.111",
+    "litestar>=2.9",
+    "aiogram>=3.7",
+    "httpx>=0.27",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["marzyify"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+ignore = ["B008"]  # typer uses function calls as argument defaults
+
+[tool.ruff.lint.per-file-ignores]
+"marzyify/database/alembic_templates/*" = ["F821", "E501"]
+
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.ty.src]
+include = ["marzyify"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
